@@ -1,10 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Collections;
 
 namespace AlgorithmsLab.Core;
 
-public class MyLinkedList<T>
+public class MyLinkedList<T> : IEnumerable<T>
 {
     private Node<T>? head;
     public int Count { get; private set; }
@@ -66,5 +67,20 @@ public class MyLinkedList<T>
             previous.Next = previous.Next!.Next;
         }
         Count--;
+    }
+
+    public IEnumerator<T> GetEnumerator()
+    {
+        var current = head;
+        while (current != null)
+        {
+            yield return current.Value;
+            current = current.Next;
+        }
+    }
+
+    IEnumerator IEnumerable.GetEnumerator()
+    {
+        return GetEnumerator();
     }
 }

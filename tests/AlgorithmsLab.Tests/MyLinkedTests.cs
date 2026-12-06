@@ -1,6 +1,7 @@
 ﻿using AlgorithmsLab.Core;
 using Xunit;
 using System;
+using System.Linq;
 
 namespace AlgorithmsLab.Tests;
 
@@ -127,5 +128,46 @@ public class MyLinkedListTests
         list.RemoveAt(0);
 
         Assert.Equal(0, list.Count);
+    }
+
+    [Fact]
+    public void Foreach_ReturnsItemsInInsertionOrder()
+    {
+        var list = new MyLinkedList<string>();
+        list.Add("a");
+        list.Add("b");
+        list.Add("c");
+
+        var result = new List<string>();
+        foreach (var item in list)
+        {
+            result.Add(item);
+        }
+
+        Assert.Equal(new[] { "a", "b", "c" }, result);
+    }
+
+    [Fact]
+    public void Foreach_OnEmptyList_ReturnsNothing()
+    {
+        var list = new MyLinkedList<int>();
+
+        var result = list.ToList();
+
+        Assert.Empty(result);
+    }
+
+    [Fact]
+    public void Linq_WorksOnMyLinkedList()
+    {
+        var list = new MyLinkedList<int>();
+        list.Add(1);
+        list.Add(2);
+        list.Add(3);
+        list.Add(4);
+
+        var evens = list.Where(x => x % 2 == 0).ToList();
+
+        Assert.Equal(new[] { 2, 4 }, evens);
     }
 }
