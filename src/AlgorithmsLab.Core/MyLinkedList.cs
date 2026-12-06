@@ -43,4 +43,30 @@ public class MyLinkedList<T>
         }
         return current.Value;
     }
+
+    public void RemoveAt(int index)
+    {
+        if (index < 0 || index >= Count)
+        {
+            throw new ArgumentOutOfRangeException(nameof(index));
+        }
+
+        if (index == 0)
+        {
+            head = head!.Next;
+        }
+        else
+        {
+            Node<T> previous = head!;
+            for (int i = 0; i < index - 1; i++)
+            {
+                previous = previous.Next!;
+            }
+
+            previous.Next = previous.Next!.Next;
+        }
+        Count--;
+    }
+
+
 }

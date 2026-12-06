@@ -61,4 +61,60 @@ public class MyLinkedListTests
 
         Assert.Throws<ArgumentOutOfRangeException>(() => list.Get(index));
     }
+
+    [Fact]
+    public void RemoveAt_FirstItem_UpdatesHead()
+    {
+        var list = new MyLinkedList<string>();
+        list.Add("a");
+        list.Add("b");
+        list.Add("c");
+
+        list.RemoveAt(0);
+
+        Assert.Equal(2, list.Count);
+        Assert.Equal("b", list.Get(0));
+        Assert.Equal("c", list.Get(1));
+    }
+
+    [Fact]
+    public void RemoveAt_MiddleItem_LinksNeighbors()
+    {
+        var list = new MyLinkedList<string>();
+        list.Add("a");
+        list.Add("b");
+        list.Add("c");
+
+        list.RemoveAt(1);
+
+        Assert.Equal(2, list.Count);
+        Assert.Equal("a", list.Get(0));
+        Assert.Equal("c", list.Get(1));
+    }
+
+    [Fact]
+    public void RemoveAt_LastItem_ShrinksList()
+    {
+        var list = new MyLinkedList<string>();
+        list.Add("a");
+        list.Add("b");
+        list.Add("c");
+
+        list.RemoveAt(2);
+
+        Assert.Equal(2, list.Count);
+        Assert.Equal("b", list.Get(1));
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(2)]
+    public void RemoveAt_InvalidIndex_Throws(int index)
+    {
+        var list = new MyLinkedList<int>();
+        list.Add(10);
+        list.Add(20);
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => list.RemoveAt(index));
+    }
 }
