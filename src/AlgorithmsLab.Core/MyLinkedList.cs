@@ -28,4 +28,19 @@ public class MyLinkedList<T>
         }
         Count++;
     }
+
+    public T Get(int index)
+    {
+        if (index < 0 || index >= Count)
+        {
+            throw new ArgumentOutOfRangeException(nameof(index));
+        }
+
+        Node<T> current = head!;
+        for (int i = 0; i < index; i++)
+        {
+            current = current.Next!;
+        }
+        return current.Value;
+    }
 }

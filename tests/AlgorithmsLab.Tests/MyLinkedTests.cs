@@ -1,5 +1,6 @@
 ﻿using AlgorithmsLab.Core;
 using Xunit;
+using System;
 
 namespace AlgorithmsLab.Tests;
 
@@ -33,5 +34,31 @@ public class MyLinkedListTests
         list.Add("c");
 
         Assert.Equal(3, list.Count);
+    }
+
+    [Fact]
+    public void Get_ReturnsItemsInInsertionOrder()
+    {
+        var list = new MyLinkedList<string>();
+        list.Add("a");
+        list.Add("b");
+        list.Add("c");
+
+        Assert.Equal("a", list.Get(0));
+        Assert.Equal("b", list.Get(1));
+        Assert.Equal("c", list.Get(2));
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(3)]
+    public void Get_InvalidIndex_Throws(int index)
+    {
+        var list = new MyLinkedList<int>();
+        list.Add(10);
+        list.Add(20);
+        list.Add(30);
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => list.Get(index));
     }
 }
