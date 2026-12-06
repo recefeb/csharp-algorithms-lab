@@ -67,6 +67,4 @@ public class MyLinkedList<T>
         }
         Count--;
     }
-
-
 }

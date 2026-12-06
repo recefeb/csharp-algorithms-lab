@@ -117,4 +117,15 @@ public class MyLinkedListTests
 
         Assert.Throws<ArgumentOutOfRangeException>(() => list.RemoveAt(index));
     }
+
+    [Fact]
+    public void RemoveAt_OnlyItem_LeavesEmptyList()
+    {
+        var list = new MyLinkedList<int>();
+        list.Add(7);
+
+        list.RemoveAt(0);
+
+        Assert.Equal(0, list.Count);
+    }
 }
