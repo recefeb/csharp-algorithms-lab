@@ -170,4 +170,17 @@ public class MyLinkedListTests
 
         Assert.Equal(new[] { 2, 4 }, evens);
     }
+
+    [Fact]
+    public void Clear_EmptiesTheList()
+    {
+        var list = new MyLinkedList<int>();
+        list.Add(1);
+        list.Add(2);
+
+        list.Clear();
+
+        Assert.Equal(0, list.Count);
+        Assert.Empty(list);
+    }
 }

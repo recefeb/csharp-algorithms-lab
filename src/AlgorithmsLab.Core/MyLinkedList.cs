@@ -83,4 +83,10 @@ public class MyLinkedList<T> : IEnumerable<T>
     {
         return GetEnumerator();
     }
+
+    public void Clear()
+    {
+        head = null;
+        Count = 0;
+    }
 }
